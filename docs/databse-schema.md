@@ -23,4 +23,4 @@ UUID
 - VARCHAR: Text fields
 - NUMERIC: Quantities and financial values
 - TIMESTAMPTZ: Date and time
-- JSONB: Flexible evidence and agent outputs
+- JSONB: Flexible evidence and agent outputspy -3.13 -m venv .venv
