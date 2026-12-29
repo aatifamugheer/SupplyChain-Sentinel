@@ -11,6 +11,12 @@ from app.models.incident import Incident
 from app.models.agent_run import AgentRun
 
 
+from app.models.recommendation import Recommendation
+from app.models.approval import Approval
+from app.models.transfer import Transfer
+from app.models.audit_log import AuditLog
+
+
 __all__ = [
     "User",
     "Product",
@@ -22,4 +28,8 @@ __all__ = [
     "QualityInspection",
     "Incident",
     "AgentRun",
+    "Recommendation",
+    "Approval",
+    "Transfer",
+    "AuditLog",
 ]
