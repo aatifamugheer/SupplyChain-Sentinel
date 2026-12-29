@@ -11,7 +11,7 @@ from sqlalchemy import (
     CheckConstraint,
     func,
 )
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.session import Base
 
@@ -82,4 +82,13 @@ class Order(Base):
     expected_delivery_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True),
         nullable=True,
+    )
+    store: Mapped["Store"] = relationship(
+        "Store",
+        back_populates="orders",
+    )
+
+    product: Mapped["Product"] = relationship(
+        "Product",
+        back_populates="orders",
     )

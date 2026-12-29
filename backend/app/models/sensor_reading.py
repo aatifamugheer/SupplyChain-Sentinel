@@ -12,9 +12,10 @@ from sqlalchemy import (
     Index,
     func,
 )
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.session import Base
+
 
 
 class SensorReading(Base):
@@ -66,3 +67,7 @@ class SensorReading(Base):
         nullable=False,
         server_default=func.now(),
     )
+    warehouse: Mapped["Warehouse"] = relationship(
+    "Warehouse",
+    back_populates="sensor_readings",
+)

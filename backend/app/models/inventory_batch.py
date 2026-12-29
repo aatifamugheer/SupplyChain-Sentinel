@@ -11,11 +11,11 @@ from sqlalchemy import (
     Uuid,
     func,
 )
-from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db.session import Base
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-
+from decimal import Decimal
 class InventoryBatch(Base):
     __tablename__ = "inventory_batches"
 
@@ -61,15 +61,15 @@ class InventoryBatch(Base):
         index=True,
     )
 
-    quantity: Mapped[float] = mapped_column(
+    quantity: Mapped[Decimal] = mapped_column(
         Numeric(12, 3), nullable=False
     )
 
-    reserved_quantity: Mapped[float] = mapped_column(
+    reserved_quantity: Mapped[Decimal] = mapped_column(
         Numeric(12, 3), nullable=False, default=0
     )
 
-    unit_cost: Mapped[float] = mapped_column(
+    unit_cost: Mapped[Decimal] = mapped_column(
         Numeric(12, 2), nullable=False
     )
 
@@ -80,3 +80,34 @@ class InventoryBatch(Base):
     )
 
     expiry_date: Mapped[Date] = mapped_column(Date, nullable=False)
+
+
+    product: Mapped["Product"] = relationship(
+        "Product",
+        back_populates="batches",
+    )
+
+    warehouse: Mapped["Warehouse"] = relationship(
+        "Warehouse",
+        back_populates="inventory_batches",
+    )
+
+    quality_inspections: Mapped[list["QualityInspection"]] = relationship(
+        "QualityInspection",
+        back_populates="batch",
+    )
+
+    incidents: Mapped[list["Incident"]] = relationship(
+        "Incident",
+        back_populates="batch",
+    )
+
+    recommendations: Mapped[list["Recommendation"]] = relationship(
+        "Recommendation",
+        back_populates="batch",
+    )
+
+    transfers: Mapped[list["Transfer"]] = relationship(
+        "Transfer",
+        back_populates="batch",
+    )

@@ -13,9 +13,10 @@ from sqlalchemy import (
     JSON,
     func,
 )
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.session import Base
+
 
 
 class Incident(Base):
@@ -89,3 +90,11 @@ class Incident(Base):
         DateTime(timezone=True),
         nullable=True,
     )
+    batch: Mapped["InventoryBatch | None"] = relationship(
+    "InventoryBatch",
+    back_populates="incidents",
+)
+    warehouse: Mapped["Warehouse | None"] = relationship(
+    "Warehouse",
+    back_populates="incidents",
+)

@@ -12,9 +12,10 @@ from sqlalchemy import (
     JSON,
     func,
 )
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.session import Base
+
 
 
 class QualityInspection(Base):
@@ -79,3 +80,7 @@ class QualityInspection(Base):
         nullable=False,
         server_default=func.now(),
     )
+    batch: Mapped["InventoryBatch"] = relationship(
+    "InventoryBatch",
+    back_populates="quality_inspections",
+)

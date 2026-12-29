@@ -11,7 +11,7 @@ from sqlalchemy import (
     CheckConstraint,
     func,
 )
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.session import Base
 
@@ -92,3 +92,11 @@ class AgentRun(Base):
         nullable=False,
         server_default=func.now(),
     )
+    recommendations: Mapped[list["Recommendation"]] = relationship(
+        "Recommendation",
+        back_populates="agent_run",
+    )
+    audit_logs: Mapped[list["AuditLog"]] = relationship(
+        "AuditLog",
+        back_populates="agent_run",
+)

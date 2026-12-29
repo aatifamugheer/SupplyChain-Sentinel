@@ -15,9 +15,10 @@ from sqlalchemy import (
     func,
 )
 from sqlalchemy.dialects.postgresql import UUID
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.session import Base
+
 
 
 class Recommendation(Base):
@@ -102,4 +103,23 @@ class Recommendation(Base):
     expires_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True),
         nullable=True,
+    )
+    agent_run: Mapped["AgentRun | None"] = relationship(
+    "AgentRun",
+    back_populates="recommendations",
+)
+
+    batch: Mapped["InventoryBatch | None"] = relationship(
+        "InventoryBatch",
+        back_populates="recommendations",
+    )
+
+    approvals: Mapped[list["Approval"]] = relationship(
+        "Approval",
+        back_populates="recommendation",
+    )
+
+    transfers: Mapped[list["Transfer"]] = relationship(
+        "Transfer",
+        back_populates="recommendation",
     )

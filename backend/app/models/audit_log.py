@@ -5,7 +5,7 @@ from typing import Any
 
 from sqlalchemy import DateTime, ForeignKey, Index, JSON, String, func
 from sqlalchemy.dialects.postgresql import UUID
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.session import Base
 
@@ -77,4 +77,8 @@ class AuditLog(Base):
         server_default=func.now(),
         nullable=False,
         index=True,
+    )
+    agent_run: Mapped["AgentRun | None"] = relationship(
+        "AgentRun",
+        back_populates="audit_logs",
     )
